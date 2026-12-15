@@ -1,0 +1,13 @@
+BirdKit — file manifest
+index.html               the whole app (single file)
+birdkit-hero.webp        AI-generated hero photo (whistling thrush at dawn)
+birdkit-flatlay.webp     AI-generated flat-lay photo (binoculars + notebook)
+README.md                project readme
+qa-test.js               61-assertion jsdom QA suite
+favicon.svg              binoculars icon
+404.html                 friendly not-found page
+robots.txt               crawler rules
+.nojekyll                serve files as-is on GitHub Pages
+LICENSE                  MIT
+CHANGELOG.md             release notes
+MANIFEST.txt             this file
