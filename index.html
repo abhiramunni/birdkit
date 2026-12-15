@@ -211,3 +211,33 @@ function renderKit(){$('#kitList').innerHTML=KIT.map((k,i)=>'<label class="check
  $$('#kitList input').forEach(c=>c.onchange=()=>{const i=Number(c.dataset.i);if(c.checked&&!S.kit.includes(i))S.kit.push(i);if(!c.checked)S.kit=S.kit.filter(x=>x!==i);save();renderKit()})}
 let qi=0,qScore=0,qAnswered=false;
 function renderQuiz(){qAnswered=false;$('#quizNext').hidden=true;$('#quizMsg').textContent='';
+ if(qi>=QUIZ.length){$('#quizProgress').textContent='Quiz complete';$('#quizQ').textContent='You scored '+qScore+' of '+QUIZ.length+'.';
+  if(qScore>S.best){S.best=qScore;save();renderStats()}$('#quizOpts').innerHTML='';$('#quizMsg').textContent=qScore>=6?'Sharp ears. The dawn chorus is yours.':'Good start — replay and listen for the rhythm words.';return}
+ $('#quizProgress').textContent='Call '+(qi+1)+' of '+QUIZ.length+' · Score '+qScore;
+ $('#quizQ').textContent=QUIZ[qi][0];
+ const answer=QUIZ[qi][1];const others=BIRDS.map(b=>b.n).filter(n=>n!==answer);
+ const opts=[answer,others[(qi*3)%others.length],others[(qi*3+7)%others.length],others[(qi*3+13)%others.length]].sort((a,b)=>((a.length*7+qi)%5)-((b.length*7+qi)%5));
+ $('#quizOpts').innerHTML=opts.map(o=>'<button class="quizOpt" data-o="'+o+'">'+o+'</button>').join('');
+ $$('.quizOpt').forEach(b=>b.onclick=()=>{if(qAnswered)return;qAnswered=true;const right=b.dataset.o===answer;
+  if(right)qScore++;b.classList.add(right?'right':'wrong');
+  $$('.quizOpt').forEach(x=>{if(x.dataset.o===answer)x.classList.add('right')});
+  const bird=BIRDS.find(x=>x.n===answer);$('#quizMsg').textContent=(right?'Correct. ':'Not quite. ')+answer+' — '+bird.tip;
+  $('#quizProgress').textContent='Call '+(qi+1)+' of '+QUIZ.length+' · Score '+qScore;$('#quizNext').hidden=false})}
+$('#quizNext').onclick=()=>{qi++;renderQuiz()};
+$('#quizRestart').onclick=()=>{qi=0;qScore=0;renderQuiz()};
+$('#guideList').innerHTML=GUIDES.map(g=>'<div class="guide"><button>'+g[0]+'</button><p>'+g[1]+'</p></div>').join('');
+$$('.guide button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+let eraseArm=false;$('#erase').onclick=()=>{if(!eraseArm){eraseArm=true;$('#erase').textContent='Tap again to erase everything';return}
+ localStorage.removeItem('birdkit-v1');location.reload()};
+const COACH=[['Tip 1 of 3 — Identify','Answer size, colour, place and behaviour. BirdKit scores all 20 birds for you.'],
+['Tip 2 of 3 — Build your list','Mark birds you have seen and log where. Everything saves on this device.'],
+['Tip 3 of 3 — Go at dawn','Enter tomorrow’s sunrise and BirdKit sets your wake-up and leaving times.']];
+let ci=0;function renderCoach(){$('#coachTitle').textContent=COACH[ci][0];$('#coachText').textContent=COACH[ci][1];
+ $('#coachDots').innerHTML=COACH.map((_,i)=>'<i class="'+(i===ci?'on':'')+'"></i>').join('');
+ $('#coachNext').textContent=ci===2?'Start birding':'Next'}
+$('#coachNext').onclick=()=>{ci++;if(ci>=3){$('#coach').hidden=true;S.visited=true;save()}else renderCoach()};
+renderBirds();renderLog();renderDawn();renderKit();renderQuiz();renderStats();
+const intro=$('#intro');const hideIntro=()=>intro.classList.add('hide');
+intro.onclick=hideIntro;setTimeout(hideIntro,S.visited?900:2800);
+if(!S.visited){$('#coach').hidden=false;renderCoach()}
+</script></body></html>
