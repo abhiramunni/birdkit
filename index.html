@@ -197,3 +197,17 @@ $('#addLog').onclick=()=>{const place=$('#logPlace').value.trim();if(!place){toa
  const bird=$('#logBird').value;const count=Math.max(1,Math.min(999,Number($('#logCount').value)||1));
  S.log.unshift({bird,place,count,note:$('#logNote').value.trim(),date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})});
  if(!S.seen.includes(bird))S.seen.push(bird);
+ $('#logPlace').value='';$('#logNote').value='';$('#logCount').value=1;save();renderLog();renderBirds();renderStats();toast(bird+' logged')};
+$('#removeSamples').onclick=()=>{const before=S.log.length;S.log=S.log.filter(x=>!x.sample);save();renderLog();renderStats();toast(before===S.log.length?'No sample sightings left':'Sample sightings removed')};
+$('#copyList').onclick=()=>{const text='My BirdKit life list ('+S.seen.length+'):\n'+(S.seen.join('\n')||'Nothing yet');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Life list copied')).catch(()=>toast(text));else toast(text)};
+function fmt(mins){mins=((mins%1440)+1440)%1440;let h=Math.floor(mins/60),m=mins%60;const ap=h>=12?'PM':'AM';let h12=h%12||12;return h12+':'+String(m).padStart(2,'0')+' '+ap}
+function renderDawn(){const v=$('#sunrise').value||'06:20';const p=v.split(':');const sr=Number(p[0])*60+Number(p[1]);
+ $('#dawnPlan').innerHTML=[[sr-75,'Wake up','Tea, dress warm, no rushing.'],[sr-45,'Leave home','Travel while it is still quiet.'],[sr-15,'Arrive and settle','Sit still. Let the birds forget you are there.'],[sr,'Sunrise — dawn chorus','The loudest, best hour begins.'],[sr+120,'Chorus eases','Breakfast. Log your sightings while they are fresh.']]
+ .map(x=>'<div><b>'+fmt(x[0])+'</b> · '+x[1]+'<br><span class="helper">'+x[2]+'</span></div>').join('')}
+$('#sunrise').addEventListener('input',renderDawn);
+function renderKit(){$('#kitList').innerHTML=KIT.map((k,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'"'+(S.kit.includes(i)?' checked':'')+'> '+k+'</label>').join('');
+ $('#kitSummary').textContent=S.kit.length+' of '+KIT.length+' packed.';
+ $$('#kitList input').forEach(c=>c.onchange=()=>{const i=Number(c.dataset.i);if(c.checked&&!S.kit.includes(i))S.kit.push(i);if(!c.checked)S.kit=S.kit.filter(x=>x!==i);save();renderKit()})}
+let qi=0,qScore=0,qAnswered=false;
+function renderQuiz(){qAnswered=false;$('#quizNext').hidden=true;$('#quizMsg').textContent='';
