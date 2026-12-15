@@ -167,3 +167,19 @@ let S;try{S=JSON.parse(localStorage.getItem('birdkit-v1'))||null}catch(e){S=null
 if(!S){S={seen:[],log:[{bird:'White-cheeked Barbet',place:'Cubbon Park, Bengaluru',count:2,note:'Calling from a fig tree (sample)',date:'Sample',sample:true},{bird:'Grey Wagtail',place:'Stream near Ooty',count:1,note:'Tail wagging on a wet rock (sample)',date:'Sample',sample:true}],kit:[],best:0,visited:false};save()}
 function save(){try{localStorage.setItem('birdkit-v1',JSON.stringify(S))}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function sizeOf(cm){return cm<18?'small':cm<=32?'medium':'large'}
+function renderStats(){$('#statSpecies').textContent=BIRDS.length;$('#statSeen').textContent=S.seen.length;$('#statSightings').textContent=S.log.length;$('#statBest').textContent=S.best}
+let habitatFilter='all';
+const HAB={all:'All places',garden:'Garden',hills:'Hills',water:'Near water',open:'Open ground'};
+$('#habitatChips').innerHTML=Object.keys(HAB).map(k=>'<button class="chip'+(k==='all'?' on':'')+'" data-h="'+k+'">'+HAB[k]+'</button>').join('');
+$$('#habitatChips .chip').forEach(b=>b.onclick=()=>{habitatFilter=b.dataset.h;$$('#habitatChips .chip').forEach(x=>x.classList.toggle('on',x===b));renderBirds()});
+function renderBirds(){const q=($('#search').value||'').toLowerCase();
+ const list=BIRDS.filter(b=>(habitatFilter==='all'||b.h===habitatFilter)&&(!q||(b.n+' '+b.c.join(' ')+' '+b.call).toLowerCase().includes(q)));
+ $('#birdGrid').innerHTML=list.length?list.map(b=>{const seen=S.seen.includes(b.n);
+  return '<article class="card bird"><h3>'+b.n+'</h3><div><span class="tag">'+b.cm+' cm</span><span class="tag">'+HAB[b.h]+'</span>'+b.c.map(c=>'<span class="tag">'+c+'</span>').join('')+'</div><p><b>Call:</b> '+b.call+'</p><p class="helper">'+b.tip+'</p><button class="seenBtn'+(seen?' on':'')+'" data-bird="'+b.n+'">'+(seen?'On your life list':'I have seen this')+'</button></article>'}).join('')
+ :'<p class="helper">No birds match that search yet. Try a colour like “blue” or a call like “tuk”.</p>';
+ $$('.seenBtn').forEach(btn=>btn.onclick=()=>{const n=btn.dataset.bird;
+  if(S.seen.includes(n)){S.seen=S.seen.filter(x=>x!==n);toast(n+' removed from life list')}else{S.seen.push(n);toast(n+' added to your life list')}
+  save();renderBirds();renderStats()})}
+$('#search').addEventListener('input',renderBirds);
+$('#idBtn').onclick=()=>{const size=$('#idSize').value,col=$('#idColour').value,hab=$('#idHabitat').value,beh=$('#idBehaviour').value;
