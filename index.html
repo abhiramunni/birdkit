@@ -71,3 +71,17 @@ select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <main class="wrap">
 <div class="hero"><img class="heroImg" src="birdkit-hero.webp" alt="A blue whistling thrush at dawn in misty Nilgiri hills" onerror="this.style.display='none'"><div class="heroShade"></div>
 <div class="heroText"><div class="eyebrow">Western Ghats · Bengaluru · Ooty</div><h1>The dawn chorus has names.</h1><p>Spot a bird, answer four simple questions, and BirdKit narrows it down. Then log it, learn its call, and plan tomorrow's first light.</p>
+<button class="btn" onclick="go('identify')">Identify a bird</button> <button class="btn ghost" onclick="go('dawn')">Plan a dawn walk</button></div></div>
+<div class="stats">
+<div class="stat"><b id="statSpecies">20</b>birds in the guide</div>
+<div class="stat"><b id="statSeen">0</b>on your life list</div>
+<div class="stat"><b id="statSightings">0</b>sightings logged</div>
+<div class="stat"><b id="statBest">0</b>best call-quiz score</div></div>
+
+<section id="identify"><div class="eyebrow">Step 1 · Look, then answer</div><h2>What did you just see?</h2>
+<p class="helper">No Latin needed. Pick the closest size, main colour, place and behaviour — BirdKit scores all 20 birds and shows the best matches first.</p>
+<div class="viewfinder"><div class="lens"><h3>Through the binoculars</h3>
+<label>How big was it?</label><select id="idSize"><option value="">Not sure</option><option value="small">Small — sparrow-sized (under 18 cm)</option><option value="medium">Medium — myna-sized (18–32 cm)</option><option value="large">Large — crow-sized or bigger (over 32 cm)</option></select>
+<label>Main colour you noticed</label><select id="idColour"><option value="">Not sure</option><option>blue</option><option>green</option><option>brown</option><option>black</option><option>grey</option><option>yellow</option><option>chestnut</option></select>
+<label>Where was it?</label><select id="idHabitat"><option value="">Not sure</option><option value="garden">Garden / street trees</option><option value="hills">Hills / shola forest</option><option value="water">Near water</option><option value="open">Open ground / fields</option></select>
+<label>What was it doing?</label><select id="idBehaviour"><option value="">Not sure</option><option value="singing">Singing from a perch</option><option value="hopping">Hopping on the ground</option><option value="flying">Flying past</option><option value="flowers">Visiting flowers</option><option value="watching">Sitting still, watching</option></select>
