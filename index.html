@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BirdKit — Dawn Chorus, Identified</title>
+<meta name="description" content="Identify 20 Western Ghats and city birds, log sightings, plan a dawn walk and learn their calls.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#faf3e7;color:#2b1d12}
+:root{--ink:#2b1d12;--paper:#faf3e7;--card:#fffaf0;--bronze:#9a6a2f;--gold:#c98a2d;--terra:#b3542e;--sage:#5c6b4c;--line:#e5d5ba}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.05;margin:.2em 0}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:50;background:#1d130b;color:#faf3e7;display:grid;place-items:center;text-align:center;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}.introBird{font-size:64px;animation:rise 1.6s ease both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#intro h1{font-size:clamp(44px,9vw,84px);letter-spacing:.02em}.bar{width:220px;height:5px;background:#4a3520;margin:18px auto;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));animation:fill 2.6s linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+header{position:sticky;top:0;z-index:20;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 5vw;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Fraunces,serif;font-size:26px;font-weight:800}.logo span{color:var(--terra)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:16px;font-size:14px}
