@@ -108,3 +108,23 @@ select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <div class="card"><h3>Recent sightings</h3><div id="logList"></div></div></div></section>
 
 <section id="dawn"><div class="eyebrow">Step 4 · Be there at first light</div><h2>Plan tomorrow's dawn walk</h2>
+<p class="helper">Birds sing hardest in the first two hours after sunrise. Enter tomorrow's sunrise and BirdKit works backwards to your alarm.</p>
+<div class="split"><div class="card"><label>Sunrise time</label><input id="sunrise" type="time" value="06:20">
+<div class="timeline" id="dawnPlan"></div></div>
+<div class="card"><h3>Kit checklist</h3><p class="helper" id="kitSummary"></p><div id="kitList"></div></div></div></section>
+
+<section id="quiz"><div class="eyebrow">Step 5 · Learn the calls</div><h2>Whose call is that?</h2>
+<div class="card"><p class="helper" id="quizProgress"></p><h3 id="quizQ"></h3><div id="quizOpts"></div><p id="quizMsg" class="helper"></p>
+<button class="btn" id="quizNext" hidden>Next call</button> <button class="chip" id="quizRestart">Restart quiz</button></div></section>
+
+<section><div class="eyebrow">Good to know</div><h2>Birder's plain-language guides</h2><div id="guideList"></div>
+<p style="margin-top:26px"><button class="chip" id="erase">Erase all my BirdKit data</button></p></section>
+</main><footer>BirdKit · Made for slow mornings · Your data stays on this device</footer>
+<div id="coach" hidden><div id="coachDots"></div><h3 id="coachTitle"></h3><p id="coachText"></p><button class="btn" id="coachNext">Next</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+const BIRDS=[
+{n:'Malabar Whistling Thrush',cm:30,c:['blue','black'],h:'hills',b:['singing','hopping'],call:'A clear human-like whistle at dawn',tip:'Streams and mossy rocks in the Ghats and Nilgiris. Often heard before it is seen.'},
+{n:'Nilgiri Flycatcher',cm:13,c:['blue'],h:'hills',b:['watching','singing'],call:'A soft, sweet warble',tip:'A small all-blue bird of shola forest edges around Ooty and Munnar.'},
