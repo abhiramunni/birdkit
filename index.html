@@ -183,3 +183,17 @@ function renderBirds(){const q=($('#search').value||'').toLowerCase();
   save();renderBirds();renderStats()})}
 $('#search').addEventListener('input',renderBirds);
 $('#idBtn').onclick=()=>{const size=$('#idSize').value,col=$('#idColour').value,hab=$('#idHabitat').value,beh=$('#idBehaviour').value;
+ if(!size&&!col&&!hab&&!beh){$('#idHint').textContent='Pick at least one answer — size alone is a great start.';$('#idResults').innerHTML='';return}
+ const scored=BIRDS.map(b=>{let s=0;if(size&&sizeOf(b.cm)===size)s+=3;if(col&&b.c.includes(col))s+=3;if(hab&&b.h===hab)s+=2;if(beh&&b.b.includes(beh))s+=2;return{b,s}}).filter(x=>x.s>0).sort((a,b2)=>b2.s-a.s).slice(0,4);
+ $('#idHint').textContent=scored.length?'Strongest matches first. Check the call and tip against what you saw:':'No match — try fewer answers.';
+ $('#idResults').innerHTML=scored.map((x,i)=>'<div class="match"><b>'+(i+1)+'. '+x.b.n+'</b> · match score '+x.s+'<br><span class="helper">'+x.b.cm+' cm · '+HAB[x.b.h]+' · Call: '+x.b.call+'</span></div>').join('')};
+$('#logBird').innerHTML=BIRDS.map(b=>'<option>'+b.n+'</option>').join('');
+function renderLog(){const total=S.log.reduce((a,x)=>a+Number(x.count||1),0);
+ $('#logSummary').textContent=S.log.length+' sightings · '+total+' individual birds · '+new Set(S.log.map(x=>x.bird)).size+' species in the log.';
+ $('#logList').innerHTML=S.log.length?S.log.map((x,i)=>'<div class="logItem"><div><b>'+x.bird+'</b> × '+x.count+'<br><span class="helper">'+x.place+' · '+x.date+(x.note?'<br>'+x.note:'')+'</span></div><button class="del" data-i="'+i+'">Delete</button></div>').join('')
+ :'<p class="helper">No sightings yet. Your first one is waiting outside.</p>';
+ $$('#logList .del').forEach(b=>b.onclick=()=>{S.log.splice(Number(b.dataset.i),1);save();renderLog();renderStats()})}
+$('#addLog').onclick=()=>{const place=$('#logPlace').value.trim();if(!place){toast('Add where you saw it');return}
+ const bird=$('#logBird').value;const count=Math.max(1,Math.min(999,Number($('#logCount').value)||1));
+ S.log.unshift({bird,place,count,note:$('#logNote').value.trim(),date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})});
+ if(!S.seen.includes(bird))S.seen.push(bird);
