@@ -85,3 +85,26 @@ select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <label>Main colour you noticed</label><select id="idColour"><option value="">Not sure</option><option>blue</option><option>green</option><option>brown</option><option>black</option><option>grey</option><option>yellow</option><option>chestnut</option></select>
 <label>Where was it?</label><select id="idHabitat"><option value="">Not sure</option><option value="garden">Garden / street trees</option><option value="hills">Hills / shola forest</option><option value="water">Near water</option><option value="open">Open ground / fields</option></select>
 <label>What was it doing?</label><select id="idBehaviour"><option value="">Not sure</option><option value="singing">Singing from a perch</option><option value="hopping">Hopping on the ground</option><option value="flying">Flying past</option><option value="flowers">Visiting flowers</option><option value="watching">Sitting still, watching</option></select>
+<p><button class="btn" id="idBtn">Find my bird</button></p></div>
+<div class="card"><h3>Best matches</h3><p class="helper" id="idHint">Answer at least one question, then tap Find my bird.</p><div id="idResults"></div></div></div></section>
+
+<section id="guide"><div class="eyebrow">Step 2 · Know them</div><h2>Field guide: 20 birds to meet</h2>
+<p class="helper">Tap “I have seen this” to build your life list. Search by name or call — try “tuk” or “whistle”.</p>
+<input id="search" placeholder="Search name, colour or call…" aria-label="Search birds">
+<div class="chips" id="habitatChips"></div><div class="grid" id="birdGrid"></div></section>
+
+<div class="flat"><img class="flatlayImg" src="birdkit-flatlay.webp" alt="Brass binoculars and a field notebook with bird sketches" onerror="this.style.display='none'">
+<div class="flatText"><h3>A notebook beats a perfect photo.</h3><p>Size, colour, place, behaviour, call. Five honest notes identify more birds than one blurry zoom.</p></div></div>
+
+<section id="log"><div class="eyebrow">Step 3 · Remember</div><h2>My sighting log</h2>
+<div class="split"><div class="card"><h3>Add a sighting</h3>
+<label>Bird</label><select id="logBird"></select>
+<label>Where</label><input id="logPlace" placeholder="e.g. Ooty lake path, BTM terrace">
+<label>How many?</label><input id="logCount" type="number" min="1" max="999" value="1">
+<label>Note (optional)</label><textarea id="logNote" rows="2" placeholder="What was it doing?"></textarea>
+<p><button class="btn" id="addLog">Log this sighting</button></p>
+<p class="helper" id="logSummary"></p>
+<button class="chip" id="copyList">Copy my life list</button> <button class="chip" id="removeSamples">Remove sample sightings</button></div>
+<div class="card"><h3>Recent sightings</h3><div id="logList"></div></div></div></section>
+
+<section id="dawn"><div class="eyebrow">Step 4 · Be there at first light</div><h2>Plan tomorrow's dawn walk</h2>
