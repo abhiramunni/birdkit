@@ -150,3 +150,20 @@ const KIT=['Binoculars (8×42 is a friendly start)','Notebook and pencil','Water
 const GUIDES=[
 ['Start with the common ten','Myna, crow, bulbul, dove, koel, barbet, sunbird, drongo, babbler and magpie-robin teach you size, shape and call basics. Master these and rarer birds stand out instantly.'],
 ['Listen first, look second','Most birds are heard before they are seen. Stop, face the sound, then scan slowly. Dawn and the hour before sunset are the loudest, easiest times.'],
+['The five-note habit','For every mystery bird write: size compared to a myna, main colours, bill shape, place, and behaviour or call. Those five notes solve most identifications later.'],
+['Where to go near Bengaluru and Ooty','Lakes at dawn (Hebbal, Jakkur), the old trees of Cubbon Park, and in the Nilgiris the shola edges and stream paths around Ooty. Go early, walk slowly, stop often.'],
+['Be a good guest','Keep distance from nests, never use call playback near breeding birds, stay on paths, and leave no litter. A bird that flies away was telling you something.'],
+['From list to life list','A life list is simply every species you have confidently seen. Add one only when you could describe why it was that bird — honesty makes the list worth keeping.']];
+const QUIZ=[
+['“Tuk-tuk-tuk”, like a tiny hammer that keeps speeding up','Coppersmith Barbet'],
+['A rising “ku-oo, ku-oo” on a summer morning','Asian Koel'],
+['A clear human-like whistle beside a hill stream at dawn','Malabar Whistling Thrush'],
+['A deep descending “whoop-whoop-whoop” from the undergrowth','Greater Coucal'],
+['A steady “kottur-kottur” from a fig tree','White-cheeked Barbet'],
+['A loud “may-awe” across open ground','Indian Peafowl'],
+['Constant noisy chatter from a group hopping together','Jungle Babbler'],
+['A thin “peee” whistle as a blue jewel shoots over water','Common Kingfisher']];
+let S;try{S=JSON.parse(localStorage.getItem('birdkit-v1'))||null}catch(e){S=null}
+if(!S){S={seen:[],log:[{bird:'White-cheeked Barbet',place:'Cubbon Park, Bengaluru',count:2,note:'Calling from a fig tree (sample)',date:'Sample',sample:true},{bird:'Grey Wagtail',place:'Stream near Ooty',count:1,note:'Tail wagging on a wet rock (sample)',date:'Sample',sample:true}],kit:[],best:0,visited:false};save()}
+function save(){try{localStorage.setItem('birdkit-v1',JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
